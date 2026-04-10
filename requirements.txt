@@ -1,0 +1,7 @@
+flask==3.0.3
+flask-cors==4.0.1
+librosa==0.10.2
+numpy==1.26.4
+scikit-learn==1.5.1
+gunicorn==22.0.0
+soundfile==0.12.1
