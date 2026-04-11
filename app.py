@@ -39,8 +39,8 @@ STRESS_DB_THRESHOLD = float(os.environ.get("STRESS_DB_THRESHOLD", "-12.0"))
 
 def extract_features(file_path):
     """MFCC features — identical to train_model.py"""
-    audio, sr = librosa.load(file_path, duration=3,sr=22050)
-    mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=13)
+    audio, sr = librosa.load(file_path, duration=3,sr=22050,res_type='kaiser_fast')
+    mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=5)
     return np.mean(mfcc.T, axis=0), audio, sr
 
 
