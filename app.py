@@ -43,7 +43,7 @@ def extract_features(file_path):
         file_path,
         duration=3,
         sr=16000,           # lower sample rate = less memory
-        res_type='kaiser_fast',
+        res_type='soxr_hq',
         mono=True           # force mono = less memory
     )
     mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=5)
