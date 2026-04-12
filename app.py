@@ -1,6 +1,5 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import librosa
 import numpy as np
 import pickle
 import os
@@ -39,12 +38,20 @@ STRESS_DB_THRESHOLD = float(os.environ.get("STRESS_DB_THRESHOLD", "-12.0"))
 
 def extract_features(file_path):
     """MFCC features — identical to train_model.py"""
-    audio, sr = librosa.load(file_path, duration=3,sr=22050,res_type='kaiser_fast')
+    import librosa  # lazy import to reduce startup memory
+    audio, sr = librosa.load(
+        file_path,
+        duration=3,
+        sr=16000,           # lower sample rate = less memory
+        res_type='kaiser_fast',
+        mono=True           # force mono = less memory
+    )
     mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=5)
     return np.mean(mfcc.T, axis=0), audio, sr
 
 
 def compute_acoustics(audio, sr):
+    import librosa  # lazy import
     rms    = np.sqrt(np.mean(audio ** 2))
     rms_db = float(librosa.amplitude_to_db(np.array([rms]))[0])
     zcr    = float(np.mean(librosa.feature.zero_crossing_rate(audio)))
