@@ -46,7 +46,7 @@ def extract_features(file_path):
         res_type='soxr_hq',
         mono=True           # force mono = less memory
     )
-    mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=5)
+    mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=13)
     return np.mean(mfcc.T, axis=0), audio, sr
 
 
