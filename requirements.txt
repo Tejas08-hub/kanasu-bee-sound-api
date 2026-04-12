@@ -5,3 +5,4 @@ numpy==1.26.4
 scikit-learn==1.8.0
 gunicorn==22.0.0
 soundfile==0.12.1
+resampy
